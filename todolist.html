@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        font-family: sans-serif;
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    h1{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .inp1{
+         display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    input {
+        width: 500px;
+        padding: 8px;
+        font-size: 16px;
+    }
+     button {
+        padding: 8px 16px;
+        /* cursor: pointer; */
+    }
+    .todo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+    }
+     .btn-edit {
+        background-color: #ffc107;
+        border: none;
+        border-radius: 4px;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 4px;
+    }
+
+</style>
+<body>
+    <h1>Martin To-do List</h1>
+    <div class="inp1">
+        <input type="text" placeholder="input a list" id="inp1">
+        <button onclick="addMe()">ADD LIST</button>
+    </div>
+    <div id="showList"></div>
+</body>
+</html>
+<script>
+    let tasks = []
+    function addMe() {
+        const inp1 = document.getElementById('inp1')
+        let texts = inp1.value
+        if (texts === '') {
+            alert('input a value')
+        }else{
+            tasks.push(texts)
+            inp1.value = ''
+            showTasks()
+        }
+    }
+
+    function showTasks() {
+        const lists = document.getElementById('showList')
+        lists.innerHTML= "";
+        for (let i = 0; i < tasks.length; i++) {
+            const tasked = tasks[i];
+            const number = i + 1
+            lists.innerHTML+=`
+                <div class="todo">
+                    <span><b>${number}.</b> ${tasked}</span>
+                    <div>
+                        <button class="btn-edit" onclick="editTask(${i})">Edit</button>
+                        <button class="btn-delete" onclick="deleteTask(${i})">Delete</button>
+                    </div>
+                </div>
+            `
+        }
+    }
+    
+    function deleteTask(index) {
+        tasks.splice(index, 1)
+        showTasks()
+    }
+
+    function editTask(index) {
+        const oldText = tasks[index]
+        const newText = prompt('change your task', oldText)
+        if (newText !== '' & newText !== '') {
+            tasks[index] = newText
+            showTasks()
+        }
+    }
+</script>
